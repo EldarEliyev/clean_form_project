@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Qeydiyyat</title>
+    <style>
+        .errorlist { color: red; font-weight: bold; list-style: none; padding-left: 0; }
+    </style>
+</head>
+<body>
+    <h1>İstifadəçi Qeydiyyatı</h1>
+    
+    <form method="POST">
+        {% csrf_token %}
+        
+        {% if form.non_field_errors %}
+            <div class="errorlist">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {{ form.as_p }}
+        
+        <button type="submit">Qeydiyyatdan keç</button>
+    </form>
+</body>
+</html>
